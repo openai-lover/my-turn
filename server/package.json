@@ -1,0 +1,10 @@
+{
+  "name": "my-turn-phone",
+  "private": true,
+  "description": "A caller-controlled Twilio ConversationRelay demo",
+  "version": "1.0.0",
+  "license": "MIT",
+  "engines": { "node": ">=24" },
+  "scripts": { "start": "node launch.cjs", "test": "node --test test.cjs", "inspect-ledger": "node ledger.cjs" },
+  "dependencies": { "ws": "^8.18.3" }
+}

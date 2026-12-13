@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>My Turn · A reservation at your pace</title>
+<meta name="description" content="Rehearse an interruption-safe dinner booking. Reserve the floor with star, finish with pound and approve with 1.">
+<link rel="stylesheet" href="design.css">
+<script defer src="turn.js"></script><script defer src="grammar.js"></script><script defer src="rehearsal.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <a class="brand" href="./index.html"><span aria-hidden="true" class="mark"><i></i><i></i><i></i><i></i><i></i></span>My Turn</a>
+ <nav><a href="#inside">How it works</a><a href="#evidence">Evidence</a></nav>
+ <span class="flag">Local rehearsal</span>
+</header>
+<main>
+ <section class="intro">
+  <div><div class="eyebrow">A phone call on your terms</div>
+  <h1>Take your <em>time.</em></h1>
+  <p>Stop for a breath. Change your mind. An AI dinner host waits for your cue before it answers.</p></div>
+  <div class="intro-action">
+   <button type="button" class="primary" id="play"><span aria-hidden="true">▶</span> Play the scenario</button>
+   <small>Includes a 12-second pause · silent replay</small>
+  </div>
+ </section>
+ <div class="bench">
+  <section class="phone" aria-label="Call rehearsal">
+    <div class="calltop"><div><span class="dot"></span><span id="mode">Ready</span></div><span class="timer" id="elapsed">00:00</span></div>
+    <div id="wave" aria-hidden="true"></div>
+    <div id="dialog" role="log" aria-label="Call transcript" aria-live="polite" aria-relevant="additions"></div>
+    <div class="composer">
+      <span class="label">Send a caller phrase</span>
+      <div class="examples">
+       <button type="button" data-phrase="Friday for two at seven">Friday for two at seven</button>
+       <button type="button" data-phrase="Thirty">…thirty</button>
+       <button type="button" data-phrase="Actually, make it three">Actually, make it three</button>
+      </div>
+      <form id="utter">
+       <input id="phrase" aria-label="Caller transcript" maxlength="140" placeholder="Or type a short request…" autocomplete="off">
+       <button type="submit" aria-label="Send caller transcript">Send <span aria-hidden="true">↑</span></button>
+      </form>
+    </div>
+    <div class="dial">
+     <button type="button" data-key="*" aria-label="Star, hold my turn"><b>∗</b><span>Hold</span></button>
+     <button type="button" data-key="#" aria-label="Pound, finish my turn"><b>#</b><span>Finish</span></button>
+     <button type="button" data-key="1" aria-label="One, confirm the booking"><b>1</b><span>Confirm</span></button>
+     <button type="button" data-key="9" aria-label="Nine, repeat"><b>9</b><span>Repeat</span></button>
+     <button type="button" data-key="0" aria-label="Zero, clear draft"><b>0</b><span>Clear</span></button>
+    </div>
+  </section>
+  <div class="side">
+   <section class="receipt" aria-label="Demo booking ledger">
+     <div class="tickethead"><div class="eyebrow">Demo dinner service</div><strong id="stamp">Draft</strong></div>
+     <h2>Table request</h2>
+     <dl>
+      <div><dt>Evening</dt><dd id="day">—</dd></div>
+      <div><dt>Time</dt><dd id="time">—</dd></div>
+      <div><dt>Guests</dt><dd id="party">—</dd></div>
+     </dl>
+     <div class="cut"></div>
+     <div class="writes"><div><b>Saved bookings</b><small id="reason">Only 1 can approve a draft.</small></div><output id="count" aria-label="Saved demo bookings">0</output></div>
+   </section>
+   <section class="guide">
+    <div class="sectiontitle"><h3>Your next move</h3><button id="reset" type="button">↺ Reset</button></div>
+    <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+    <p id="cue" role="status">Press star to hold the floor. You can also send a whole phrase in natural mode.</p>
+    <div class="held" id="held"></div>
+   </section>
+   <p class="honest"><b>Rehearsal only.</b> A small English grammar stands in for the phone model. No microphone, real calls, or restaurant reservations. Reload to clear local state.</p>
+  </div>
+ </div>
+ <section id="inside" class="notes">
+  <div class="eyebrow">In the phone version</div>
+  <h2>A pause is yours to keep.</h2>
+  <div class="steps">
+   <article><span>∗</span><h3>Keep your turn</h3><p>Twilio ConversationRelay may split speech into several prompts. Star lets you keep talking across those boundaries. Press it again for more time.</p></article>
+   <article><span>#</span><h3>Finish the thought</h3><p>Pound leaves a brief window for late words. The language model reads the combined request. Its output can only propose a draft.</p></article>
+   <article><span>1</span><h3>Decide what sticks</h3><p>If you interrupt, the previous approval expires. Only a final keypress after a valid readback can save a single entry in a demo ledger.</p></article>
+  </div>
+ </section>
+ <section id="evidence" class="compare">
+  <div class="eyebrow">Timing experiment · 24 simulated turns</div>
+  <h2>Why not just wait longer?</h2>
+  <p>Drag the timer. Each of four sample requests pauses for 0.5, 1.5, 3, 5.5, 8 and 12 seconds before the next word. A timer answers early when the pause reaches the threshold.</p>
+  <div class="experiment">
+   <div>
+    <label for="threshold">Fixed silence timer <strong id="threshold-label">2 seconds</strong></label>
+    <input id="threshold" type="range" min="0.5" max="15" value="2" step="0.5">
+    <div class="range"><span>0.5s</span><span>15s</span></div>
+   </div>
+   <div class="numbers" role="status" aria-live="polite">
+    <div>Timer answers early <strong id="early">16 / 24</strong></div>
+    <div>Held turn answers early <strong>0 / 24</strong></div>
+   </div>
+  </div>
+  <p id="tradeoff"></p>
+  <small>This compares simple timing rules. It does not measure Twilio’s default turn detection, speech accuracy or caller experience.</small>
+ </section>
+ <section class="evidence">
+   <div class="stat"><span>163</span> / 249</div><div><h3>Why leave room for silence?</h3><p>In STAMMA’s 2025 survey, 163 of the 249 people who described a recent phone call in detail reported difficulties related to stammering and how the call was handled. The survey covered phone services in general. It did not test this product.</p><a href="https://stamma.org/sites/default/files/2025-10/2025%20Report%20on%20phone%20accessibility_0.pdf#page=10" rel="noreferrer">Read the survey appendix, p. 10 ↗</a></div>
+ </section>
+</main>
+<footer><span>My Turn · KYUMIN KIM</span><a href="#play">Back to the rehearsal ↑</a></footer>
+</div>
+</body></html>

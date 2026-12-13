@@ -1,0 +1,7 @@
+server/
+*.md
+LICENSE
+.env*
+**/node_modules/**
+**/*.sqlite*
+**/*.log
